@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/shared/components/ui/button";
 import { UploadCloud, PlayCircle, Sparkles, BrainCircuit } from "lucide-react";
-import { Grainient } from "@/components/ui/grainient";
-import { AnimatedIcon } from "@/components/ui/animated-icon";
+import { Grainient } from "@/shared/components/ui/grainient";
+import { AnimatedIcon } from "@/shared/components/ui/animated-icon";
 import { motion } from "framer-motion";
 
 export function HeroSection() {
