@@ -1,5 +1,12 @@
 # StudyAI Frontend
 
+[![CI Pipeline](https://github.com/DavidSiSx/StudyAI-Frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/DavidSiSx/StudyAI-Frontend/actions/workflows/ci.yml)
+![Next.js](https://img.shields.io/badge/Next.js-black?logo=next.js&logoColor=white)
+![React](https://img.shields.io/badge/React-%2320232a.svg?logo=react&logoColor=%2361DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-blue?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-%2338B2AC.svg?logo=tailwind-css&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-729B1B?logo=vitest&logoColor=white)
+
 Proyecto frontend para StudyAI, una plataforma que empodera a estudiantes con herramientas de estudio impulsadas por inteligencia artificial (generación de quizzes y resúmenes de documentos).
 
 ## Estado Actual
