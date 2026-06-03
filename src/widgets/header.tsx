@@ -8,7 +8,7 @@ export function Header() {
         <Link href="/" className="flex items-center gap-2">
           <span className="text-primary font-bold text-title-lg">StudyAI</span>
         </Link>
-        
+
         <nav className="hidden md:flex items-center gap-8 text-label-md text-on-surface-variant">
           <Link href="#features" className="hover:text-primary transition-colors">
             Funcionalidades
@@ -19,12 +19,13 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-4">
-          <Link href="/login" className="hidden sm:block text-label-md text-primary font-medium hover:underline">
+          <Link
+            href="/login"
+            className="hidden sm:block text-label-md text-primary font-medium hover:underline"
+          >
             Iniciar Sesión
           </Link>
-          <Button>
-            Comenzar a estudiar
-          </Button>
+          <Button>Comenzar a estudiar</Button>
         </div>
       </div>
     </header>

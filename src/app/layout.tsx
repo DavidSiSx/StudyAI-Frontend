@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import { Inter, Literata, Geist } from 'next/font/google'
 import './globals.css'
-import { cn } from "@/shared/lib/utils";
+import { cn } from '@/shared/lib/utils'
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const geist = Geist({ subsets: ['latin'], variable: '--font-sans' })
 
 const inter = Inter({
   variable: '--font-inter',
@@ -26,7 +26,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" className={cn("antialiased", inter.variable, literata.variable, "font-sans", geist.variable)}>
+    <html
+      lang="es"
+      className={cn('antialiased', inter.variable, literata.variable, 'font-sans', geist.variable)}
+    >
       <head>
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"

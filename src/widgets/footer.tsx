@@ -7,7 +7,8 @@ export function Footer() {
         <div className="max-w-xs">
           <span className="text-primary-fixed font-bold text-title-lg mb-6 block">StudyAI</span>
           <p className="text-surface-variant font-body-md">
-            Herramientas de estudio potenciadas por inteligencia artificial, diseñadas para estudiantes que buscan aprender de forma más eficiente.
+            Herramientas de estudio potenciadas por inteligencia artificial, diseñadas para
+            estudiantes que buscan aprender de forma más eficiente.
           </p>
         </div>
 

@@ -8,10 +8,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-[var(--color-brand-white)] organic-shadow hover:opacity-90 hover:scale-[0.98]',
+        default:
+          'bg-primary text-[var(--color-brand-white)] organic-shadow hover:opacity-90 hover:scale-[0.98]',
         outline: 'border border-outline text-on-surface hover:opacity-90 hover:scale-[0.98]',
         ghost: 'hover:bg-surface-container text-primary hover:opacity-90 hover:scale-[0.98]',
-        navLink: 'text-on-surface-variant hover:text-primary rounded-none font-bold hover:opacity-90 hover:scale-[0.98]',
+        navLink:
+          'text-on-surface-variant hover:text-primary rounded-none font-bold hover:opacity-90 hover:scale-[0.98]',
       },
       size: {
         default: 'px-6 py-2.5', // Estándar (Ej: "Comenzar a estudiar" navbar)
@@ -28,17 +30,12 @@ const buttonVariants = cva(
 )
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {}
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {}
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, ...props }, ref) => {
     return (
-      <button
-        className={cn(buttonVariants({ variant, size, className }))}
-        ref={ref}
-        {...props}
-      />
+      <button className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
     )
   }
 )
