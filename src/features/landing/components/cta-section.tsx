@@ -16,13 +16,7 @@ export function CTASection() {
         className="bg-surface-container-high rounded-[3rem] p-12 md:p-24 text-center relative overflow-hidden"
       >
         {/* Dot pattern de fondo */}
-        <div
-          className="absolute inset-0 opacity-10 pointer-events-none"
-          style={{
-            backgroundImage: 'radial-gradient(#286b33 1px, transparent 1px)',
-            backgroundSize: '32px 32px',
-          }}
-        />
+        <div className="absolute inset-0 opacity-10 pointer-events-none bg-dot-pattern" />
 
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
