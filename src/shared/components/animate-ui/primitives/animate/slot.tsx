@@ -62,8 +62,8 @@ function Slot<T extends HTMLElement = HTMLElement>({ children, ref, ...props }: 
     () =>
       isAlreadyMotion
         ? (children.type as React.ElementType)
-        // eslint-disable-next-line react-hooks/static-components
-        : motion.create(children.type as React.ElementType),
+        : // eslint-disable-next-line react-hooks/static-components
+          motion.create(children.type as React.ElementType),
     [isAlreadyMotion, children.type]
   )
 
