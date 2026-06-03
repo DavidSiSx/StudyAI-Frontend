@@ -1,0 +1,497 @@
+<!doctype html>
+
+<html class="light" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>StudyAI - Estudia con tu IA</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Literata:opsz,wght@7..72,400;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'on-error': '#ffffff',
+              'surface-tint': '#286b33',
+              'inverse-surface': '#2f3131',
+              'on-error-container': '#93000a',
+              'tertiary-container': '#82c77c',
+              'surface-container-lowest': '#ffffff',
+              'inverse-primary': '#90d792',
+              'on-primary-container': '#09541e',
+              'on-secondary-fixed': '#0e2000',
+              'surface-container-low': '#f3f3f3',
+              'error-container': '#ffdad6',
+              'on-tertiary': '#ffffff',
+              'secondary-fixed-dim': '#b4cf95',
+              tertiary: '#2a6b2c',
+              outline: '#707a6e',
+              'surface-variant': '#e2e2e2',
+              'on-tertiary-fixed-variant': '#0c5216',
+              background: '#f9f9f9',
+              'on-primary-fixed': '#002107',
+              'tertiary-fixed-dim': '#91d78a',
+              'primary-fixed-dim': '#90d792',
+              'inverse-on-surface': '#f0f1f1',
+              surface: '#f9f9f9',
+              error: '#ba1a1a',
+              'tertiary-fixed': '#acf4a4',
+              primary: '#286b33',
+              'outline-variant': '#c0c9bc',
+              'secondary-fixed': '#d0ecaf',
+              'on-surface': '#1a1c1c',
+              'surface-bright': '#f9f9f9',
+              'on-background': '#1a1c1c',
+              'secondary-container': '#cde9ac',
+              'on-secondary-fixed-variant': '#374d20',
+              'surface-container': '#eeeeee',
+              'on-tertiary-fixed': '#002203',
+              'primary-fixed': '#abf4ac',
+              secondary: '#4e6535',
+              'on-tertiary-container': '#0d5317',
+              'on-secondary': '#ffffff',
+              'surface-container-high': '#e8e8e8',
+              'on-primary': '#ffffff',
+              'primary-container': '#81c784',
+              'surface-container-highest': '#e2e2e2',
+              'on-surface-variant': '#40493f',
+              'on-secondary-container': '#526a39',
+              'surface-dim': '#dadada',
+              'on-primary-fixed-variant': '#07521d',
+            },
+            borderRadius: {
+              DEFAULT: '0.25rem',
+              lg: '0.5rem',
+              xl: '0.75rem',
+              full: '9999px',
+            },
+            spacing: {
+              'container-max': '1280px',
+              base: '8px',
+              gutter: '24px',
+              'margin-mobile': '16px',
+              'margin-desktop': '40px',
+            },
+            fontFamily: {
+              'body-lg': ['inter'],
+              'label-sm': ['inter'],
+              'headline-md': ['literata'],
+              'body-md': ['inter'],
+              'title-lg': ['inter'],
+              'headline-md-mobile': ['literata'],
+              'label-md': ['inter'],
+              'display-lg-mobile': ['literata'],
+              'display-lg': ['literata'],
+            },
+            fontSize: {
+              'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+              'label-sm': [
+                '12px',
+                { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '600' },
+              ],
+              'headline-md': ['32px', { lineHeight: '40px', fontWeight: '600' }],
+              'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+              'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+              'headline-md-mobile': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+              'label-md': [
+                '14px',
+                { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' },
+              ],
+              'display-lg-mobile': [
+                '32px',
+                { lineHeight: '40px', letterSpacing: '-0.01em', fontWeight: '700' },
+              ],
+              'display-lg': [
+                '48px',
+                { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' },
+              ],
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+      body {
+        background-color: #fdfdfd;
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+      }
+      .organic-shadow {
+        box-shadow: 0 12px 32px rgba(27, 94, 32, 0.08);
+      }
+    </style>
+  </head>
+  <body
+    class="font-body-md text-on-surface selection:bg-primary-container selection:text-on-primary-container"
+  >
+    <!-- Top Navigation Shell -->
+    <nav
+      class="fixed top-0 left-0 w-full h-16 bg-surface/80 backdrop-blur-md z-50 flex justify-between items-center px-margin-desktop border-b border-outline-variant"
+    >
+      <div class="flex items-center gap-2">
+        <span class="text-primary font-bold text-title-lg tracking-tight">StudyAI</span>
+      </div>
+      <div class="hidden md:flex gap-8 items-center">
+        <a
+          class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md"
+          href="#features"
+          >Funcionalidades</a
+        >
+        <a
+          class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md"
+          href="#dashboard"
+          >Explorar</a
+        >
+      </div>
+      <div class="flex items-center gap-4">
+        <button
+          class="text-primary font-label-md text-label-md px-4 py-2 hover:bg-surface-container transition-all rounded-lg"
+        >
+          Iniciar Sesión
+        </button>
+        <button
+          class="bg-primary text-on-primary font-label-md text-label-md px-6 py-2.5 rounded-lg organic-shadow hover:opacity-90 transition-all"
+        >
+          Comenzar a estudiar
+        </button>
+      </div>
+    </nav>
+    <main class="pt-16">
+      <!-- Hero Section -->
+      <section
+        class="relative overflow-hidden px-margin-mobile md:px-margin-desktop py-24 md:py-32 flex flex-col items-center text-center max-w-container-max mx-auto"
+      >
+        <div
+          class="absolute -top-24 -left-24 w-96 h-96 bg-tertiary-container/20 rounded-full blur-3xl"
+        ></div>
+        <div
+          class="absolute -bottom-24 -right-24 w-96 h-96 bg-primary-container/20 rounded-full blur-3xl"
+        ></div>
+        <span
+          class="bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full text-label-sm font-label-sm mb-6 inline-block uppercase tracking-wider"
+          >Potenciado por IA Avanzada</span
+        >
+        <h1
+          class="font-headline-md text-display-lg-mobile md:text-display-lg text-on-surface max-w-4xl mb-6 leading-tight"
+        >
+          Estudia con tu IA. <span class="text-primary italic">Chatea con tus PDFs.</span>
+        </h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-10">
+          Sube tus documentos y deja que la IA te ayude a aprender más rápido. Crea resúmenes,
+          resuelve dudas y genera material de estudio en segundos.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 mb-16">
+          <button
+            class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded-xl organic-shadow flex items-center gap-2 hover:scale-[0.98] transition-all"
+          >
+            <span class="material-symbols-outlined">upload_file</span>
+            Subir mi primer PDF
+          </button>
+          <button
+            class="border border-outline text-on-surface font-label-md text-label-md px-8 py-4 rounded-xl hover:bg-surface-container transition-all"
+          >
+            Ver demo interactiva
+          </button>
+        </div>
+        <!-- Bento Grid Preview -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter w-full">
+          <div
+            class="md:col-span-8 h-96 bg-surface-container-low rounded-3xl border border-outline-variant overflow-hidden organic-shadow relative group"
+          >
+            <img
+              alt="Chat UI Preview"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              data-alt="A high-end user interface showing a digital document chat application. The screen features a split-view with a textbook PDF on the left and a sophisticated AI chat sidebar on the right. The design uses a clean, light-mode palette with pale lime accents and soft organic shadows, creating a focused academic atmosphere in a modern minimalist workspace."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOuuz6JD8d1XlIXi6FNUkzkbDRYzpD93LpOpQGB1QDGIaaXSPQMIuHCoAIk_1JfkaiQkGt3_ahAXe2B3HLfauUG04i_te3fguAuzbheiORTo3A8EFK_KzPbZfmJHIORmOMXvSt5DWKqbalUwGtpEIUWbMOJsRSbzSA3v9YUTu4NaCJV7PvTIQZJDBH-vNzxtuxIT3y3LOxGi9B7MbWz0-dv8zuT-sfFzbo6HNkLR4L2hZ1budCds1xRm8-N0TazfTjGInwKT0dsm0"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent flex items-end p-8"
+            >
+              <div class="text-left text-white">
+                <h3 class="font-title-lg text-title-lg">Interfaz de Chat Inteligente</h3>
+                <p class="text-label-md opacity-90">
+                  Conversa directamente con el contenido de tus libros.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="md:col-span-4 h-96 bg-primary text-on-primary rounded-3xl p-8 flex flex-col justify-between items-start text-left"
+          >
+            <div class="bg-white/20 p-4 rounded-2xl">
+              <span class="material-symbols-outlined text-[48px]">auto_awesome</span>
+            </div>
+            <div>
+              <h3 class="font-headline-md text-headline-md mb-2">Flashcards en un Click</h3>
+              <p class="font-body-md text-body-md opacity-80">
+                Nuestro algoritmo extrae los conceptos clave y crea tarjetas de estudio
+                automáticamente.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Features Section -->
+      <section class="bg-surface-container-lowest py-24" id="features">
+        <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+          <div class="mb-16 text-left">
+            <h2 class="font-headline-md text-headline-md text-on-surface mb-4">
+              Herramientas diseñadas para el éxito
+            </h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+              Todo lo que necesitas para transformar lecturas densas en conocimiento accionable.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+            <!-- Feature 1 -->
+            <div
+              class="p-8 rounded-3xl border border-outline-variant hover:border-primary/30 transition-all bg-white hover:organic-shadow"
+            >
+              <div
+                class="w-12 h-12 bg-secondary-container text-on-secondary-container rounded-xl flex items-center justify-center mb-6"
+              >
+                <span class="material-symbols-outlined">chat_bubble</span>
+              </div>
+              <h4 class="font-title-lg text-title-lg mb-3">Chat con Docs</h4>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                Pregunta cualquier cosa a tu PDF. La IA encontrará la respuesta exacta citando las
+                páginas fuente.
+              </p>
+            </div>
+            <!-- Feature 2 -->
+            <div
+              class="p-8 rounded-3xl border border-outline-variant hover:border-primary/30 transition-all bg-white hover:organic-shadow"
+            >
+              <div
+                class="w-12 h-12 bg-primary-container text-on-primary-container rounded-xl flex items-center justify-center mb-6"
+              >
+                <span class="material-symbols-outlined">quiz</span>
+              </div>
+              <h4 class="font-title-lg text-title-lg mb-3">Quizzes Dinámicos</h4>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                Ponte a prueba con cuestionarios generados a partir de tus propios apuntes para
+                reforzar lo aprendido.
+              </p>
+            </div>
+            <!-- Feature 3 -->
+            <div
+              class="p-8 rounded-3xl border border-outline-variant hover:border-primary/30 transition-all bg-white hover:organic-shadow"
+            >
+              <div
+                class="w-12 h-12 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-xl flex items-center justify-center mb-6"
+              >
+                <span class="material-symbols-outlined">analytics</span>
+              </div>
+              <h4 class="font-title-lg text-title-lg mb-3">Progreso Visual</h4>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                Visualiza cuánto has avanzado en cada materia y qué temas necesitan más repaso antes
+                del examen.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Stats / Dashboard Preview Section -->
+      <section
+        class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden"
+        id="dashboard"
+      >
+        <div class="flex flex-col md:flex-row items-center gap-16">
+          <div class="flex-1">
+            <h2 class="font-headline-md text-headline-md mb-6 leading-tight">
+              Control total sobre tu <span class="text-tertiary">aprendizaje</span>.
+            </h2>
+            <div class="space-y-6">
+              <div class="flex gap-4">
+                <div class="mt-1 text-primary">
+                  <span class="material-symbols-outlined">check_circle</span>
+                </div>
+                <div>
+                  <p class="font-title-lg text-label-md font-bold">Organización Inteligente</p>
+                  <p class="text-on-surface-variant">
+                    Carpetas que se categorizan solas según el tema del documento.
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="mt-1 text-primary">
+                  <span class="material-symbols-outlined">check_circle</span>
+                </div>
+                <div>
+                  <p class="font-title-lg text-label-md font-bold">Repaso Espaciado</p>
+                  <p class="text-on-surface-variant">
+                    Notificaciones inteligentes para repasar cuando más lo necesitas.
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="mt-1 text-primary">
+                  <span class="material-symbols-outlined">check_circle</span>
+                </div>
+                <div>
+                  <p class="font-title-lg text-label-md font-bold">Exportación Fácil</p>
+                  <p class="text-on-surface-variant">
+                    Lleva tus resúmenes a Notion, Evernote o imprímelos directamente.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flex-1 relative">
+            <div
+              class="bg-surface-container rounded-[2rem] p-4 organic-shadow border border-outline-variant/30"
+            >
+              <img
+                alt="Dashboard Preview"
+                class="rounded-2xl w-full"
+                data-alt="A professional data dashboard showing academic progress. The interface displays clean charts, circular progress bars in shades of organic green, and a list of recently studied subjects like Biology and Law. The aesthetic is clean and high-focus, with a warm white background and soft lime green highlights, presented on a high-resolution laptop screen."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqclZwr2ebqxncfErtqX_BnsWnbXIKJgxKMEXo1yGYx1a_NJ1gUEopOVzLc-sWxynnzZZP7uIORIMxFuakSvn3RcNz_v9DeK-9NGlP3IvubBW0oB3J2lrUaatWoqaFHfxZ462f4i_BVRZ0uV68J9DGLbWc7OKoS6roo8lW4GeCxblIqqiWNVAULHC6lW1yWH8XcRZWOeNO8oaViFpSX6LeJtyEiZPBbHX6ONAu5usjpRlaqd2ZVB-TuInsdiotUlLe9sJGiehsuoM"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- CTA Final -->
+      <section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+        <div
+          class="bg-surface-container-high rounded-[3rem] p-12 md:p-24 text-center relative overflow-hidden"
+        >
+          <div
+            class="absolute inset-0 opacity-10 pointer-events-none"
+            style="
+              background-image: radial-gradient(#286b33 1px, transparent 1px);
+              background-size: 32px 32px;
+            "
+          ></div>
+          <h2
+            class="font-headline-md text-display-lg-mobile md:text-headline-md mb-8 max-w-2xl mx-auto"
+          >
+            ¿Listo para transformar tu forma de estudiar?
+          </h2>
+          <p class="font-body-lg text-body-lg text-on-surface-variant mb-12 max-w-xl mx-auto">
+            Únete a más de 50,000 estudiantes que ya están ahorrando horas de lectura cada semana.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button
+              class="bg-primary text-on-primary px-10 py-5 rounded-2xl font-bold text-title-lg organic-shadow hover:opacity-90 transition-all"
+            >
+              Comenzar a estudiar
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Footer -->
+    <footer
+      class="bg-on-surface text-surface py-16 px-margin-mobile md:px-margin-desktop border-t border-outline-variant"
+    >
+      <div
+        class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-start gap-12"
+      >
+        <div class="max-w-xs">
+          <span class="text-primary-fixed font-bold text-title-lg mb-6 block">StudyAI</span>
+          <p class="text-surface-variant font-body-md">
+            Empoderando a la próxima generación de mentes brillantes a través de la inteligencia
+            artificial aplicada al estudio.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-12">
+          <div>
+            <h5 class="text-white font-bold mb-6">Producto</h5>
+            <ul class="space-y-4 text-surface-variant">
+              <li><a class="hover:text-primary-fixed transition-colors" href="#">Funciones</a></li>
+              <li><a class="hover:text-primary-fixed transition-colors" href="#">API</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="text-white font-bold mb-6">Compañía</h5>
+            <ul class="space-y-4 text-surface-variant">
+              <li>
+                <a class="hover:text-primary-fixed transition-colors" href="#">Sobre nosotros</a>
+              </li>
+              <li><a class="hover:text-primary-fixed transition-colors" href="#">Carreras</a></li>
+              <li><a class="hover:text-primary-fixed transition-colors" href="#">Contacto</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="text-white font-bold mb-6">Legal</h5>
+            <ul class="space-y-4 text-surface-variant">
+              <li><a class="hover:text-primary-fixed transition-colors" href="#">Privacidad</a></li>
+              <li><a class="hover:text-primary-fixed transition-colors" href="#">Términos</a></li>
+              <li><a class="hover:text-primary-fixed transition-colors" href="#">Seguridad</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div
+        class="max-w-container-max mx-auto mt-16 pt-8 border-t border-surface-variant/20 flex flex-col md:flex-row justify-between gap-6 text-surface-variant text-label-sm"
+      >
+        <p>© 2024 StudyAI. Todos los derechos reservados.</p>
+        <div class="flex gap-6">
+          <a class="hover:text-white transition-colors" href="#">Twitter</a>
+          <a class="hover:text-white transition-colors" href="#">LinkedIn</a>
+          <a class="hover:text-white transition-colors" href="#">Instagram</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      // Soft scroll reveal
+      const observerOptions = {
+        threshold: 0.1,
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('opacity-100', 'translate-y-0')
+            entry.target.classList.remove('opacity-0', 'translate-y-10')
+          }
+        })
+      }, observerOptions)
+
+      document.querySelectorAll('section').forEach((section) => {
+        section.classList.add(
+          'transition-all',
+          'duration-1000',
+          'ease-out',
+          'opacity-0',
+          'translate-y-10'
+        )
+        observer.observe(section)
+      })
+
+      // CTA pulse effect
+      const primaryCTAs = document.querySelectorAll('.bg-primary')
+      primaryCTAs.forEach((btn) => {
+        btn.addEventListener('mouseenter', () => {
+          btn.style.boxShadow = '0 16px 40px rgba(40, 107, 51, 0.15)'
+        })
+        btn.addEventListener('mouseleave', () => {
+          btn.style.boxShadow = '0 12px 32px rgba(27, 94, 32, 0.08)'
+        })
+      })
+    </script>
+  </body>
+</html>

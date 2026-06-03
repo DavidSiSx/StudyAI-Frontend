@@ -1,0 +1,19 @@
+# Icons
+
+URL: /docs/icons
+
+---
+
+title: Icons
+description: Lucide Icons animated with Motion.
+-----------------------------------------------
+
+import { Icons } from '@/components/docs/icons';
+import { IconsFallback } from '@/components/docs/icons-fallback';
+import { Suspense } from 'react';
+
+## List of icons
+
+<Suspense fallback={`<IconsFallback />`}>
+  `<Icons />`
+`</Suspense>`
