@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Button } from '@/shared/components/ui/button'
+import { buttonVariants } from '@/shared/components/ui/button'
 
 export function Header() {
   return (
@@ -25,7 +25,9 @@ export function Header() {
           >
             Iniciar Sesión
           </Link>
-          <Button>Comenzar a estudiar</Button>
+          <Link href="/register" className={buttonVariants()}>
+            Comenzar a estudiar
+          </Link>
         </div>
       </div>
     </header>

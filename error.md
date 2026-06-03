@@ -11,3 +11,7 @@ Este documento recopila errores encontrados y su solución para evitar cometerlo
 
 - **LCP Image Priority:** Al auditar la web, Next.js arrojó el warning: _Image with src "/images/hero-chat-preview.webp" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold._
   **Solución**: Siempre añadir la propiedad `priority` o `priority={true}` al componente `<Image />` de Next.js si la imagen va a estar renderizada en el Viewport inicial (Above the fold), para forzar el `loading="eager"`.
+
+## Errores de TypeScript / Motion
+
+- **Motion ease array type:** Al usar un array de cubic-bezier `[0.16, 1, 0.3, 1]` dentro de `Variants` de Framer Motion, TypeScript infiere `number[]` en vez del tuple `[number, number, number, number]`. Esto causa error de tipos. **Solución**: Siempre tipar el ease como tuple: `ease: [0.16, 1, 0.3, 1] as [number, number, number, number]`.
