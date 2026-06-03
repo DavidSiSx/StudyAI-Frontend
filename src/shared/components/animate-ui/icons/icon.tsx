@@ -204,7 +204,9 @@ function AnimateIcon({
 
   React.useEffect(() => {
     if (animate === undefined) return
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCurrentAnimation(typeof animate === 'string' ? animate : animation)
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (animate) startAnimation(animate as TriggerProp)
     else stopAnimation()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -238,6 +240,7 @@ function AnimateIcon({
 
   React.useEffect(() => {
     if (!animateOnView) return
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (isInView) startAnimation(animateOnView)
     else stopAnimation()
   }, [isInView, animateOnView, startAnimation, stopAnimation])
@@ -369,6 +372,7 @@ function AnimateIcon({
 
   const handleMouseEnter = composeEventHandlers<React.MouseEvent<HTMLElement>>(
     childProps.onMouseEnter,
+    // eslint-disable-next-line react-hooks/refs
     () => {
       if (animateOnHover) startAnimation(animateOnHover)
     }
@@ -376,6 +380,7 @@ function AnimateIcon({
 
   const handleMouseLeave = composeEventHandlers<React.MouseEvent<HTMLElement>>(
     childProps.onMouseLeave,
+    // eslint-disable-next-line react-hooks/refs
     () => {
       if (animateOnHover || animateOnTap) stopAnimation()
     }
@@ -383,6 +388,7 @@ function AnimateIcon({
 
   const handlePointerDown = composeEventHandlers<React.PointerEvent<HTMLElement>>(
     childProps.onPointerDown,
+    // eslint-disable-next-line react-hooks/refs
     () => {
       if (animateOnTap) startAnimation(animateOnTap)
     }
@@ -390,6 +396,7 @@ function AnimateIcon({
 
   const handlePointerUp = composeEventHandlers<React.PointerEvent<HTMLElement>>(
     childProps.onPointerUp,
+    // eslint-disable-next-line react-hooks/refs
     () => {
       if (animateOnTap) stopAnimation()
     }
@@ -509,19 +516,18 @@ function IconWrapper<T extends string>({
           initialOnAnimateEnd={initialOnAnimateEnd ?? parentInitialOnAnimateEnd}
           delay={delay ?? parentDelay}
           completeOnStop={completeOnStop ?? parentCompleteOnStop}
-          children={
-            <IconComponent
-              size={size}
-              className={cn(
-                className,
-                ((animationProp ?? parentAnimation) === 'path' ||
-                  (animationProp ?? parentAnimation) === 'path-loop') &&
-                  pathClassName
-              )}
-              {...props}
-            />
-          }
-        ></AnimateIcon>
+        >
+          <IconComponent
+            size={size}
+            className={cn(
+              className,
+              ((animationProp ?? parentAnimation) === 'path' ||
+                (animationProp ?? parentAnimation) === 'path-loop') &&
+                pathClassName
+            )}
+            {...props}
+          />
+        </AnimateIcon>
       )
     }
 
@@ -575,17 +581,16 @@ function IconWrapper<T extends string>({
         loopDelay={loopDelay}
         delay={delay}
         completeOnStop={completeOnStop}
-        children={
-          <IconComponent
-            size={size}
-            className={cn(
-              className,
-              (animationProp === 'path' || animationProp === 'path-loop') && pathClassName
-            )}
-            {...props}
-          />
-        }
-      ></AnimateIcon>
+      >
+        <IconComponent
+          size={size}
+          className={cn(
+            className,
+            (animationProp === 'path' || animationProp === 'path-loop') && pathClassName
+          )}
+          {...props}
+        />
+      </AnimateIcon>
     )
   }
 

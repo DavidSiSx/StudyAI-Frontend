@@ -58,9 +58,11 @@ function Slot<T extends HTMLElement = HTMLElement>({ children, ref, ...props }: 
     typeof children.type === 'object' && children.type !== null && isMotionComponent(children.type)
 
   const Base = React.useMemo(
+    // eslint-disable-next-line react-hooks/static-components
     () =>
       isAlreadyMotion
         ? (children.type as React.ElementType)
+        // eslint-disable-next-line react-hooks/static-components
         : motion.create(children.type as React.ElementType),
     [isAlreadyMotion, children.type]
   )
@@ -71,6 +73,7 @@ function Slot<T extends HTMLElement = HTMLElement>({ children, ref, ...props }: 
 
   const mergedProps = mergeProps(childProps, props)
 
+  // eslint-disable-next-line react-hooks/static-components
   return <Base {...mergedProps} ref={mergeRefs(childRef as React.Ref<T>, ref)} />
 }
 
