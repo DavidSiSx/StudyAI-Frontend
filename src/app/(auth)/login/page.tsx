@@ -56,9 +56,7 @@ export default function LoginPage() {
         className="lg:hidden mb-8"
       >
         <Link href="/" className="inline-block">
-          <span className="text-title-lg text-primary font-bold tracking-tight">
-            StudyAI
-          </span>
+          <span className="text-title-lg text-primary font-bold tracking-tight">StudyAI</span>
         </Link>
       </motion.div>
 
@@ -68,7 +66,7 @@ export default function LoginPage() {
         variants={formItemVariants}
         initial="hidden"
         animate="visible"
-        className="mb-8"
+        className="mb-5"
       >
         <h1 className="text-headline-md-mobile md:text-headline-md text-on-surface mb-2">
           Bienvenido de vuelta
@@ -79,7 +77,7 @@ export default function LoginPage() {
       </motion.div>
 
       {/* Form */}
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-5">
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-3.5">
         <motion.div custom={1} variants={formItemVariants} initial="hidden" animate="visible">
           <Input
             label="Email"
@@ -102,11 +100,7 @@ export default function LoginPage() {
         </motion.div>
 
         <motion.div custom={3} variants={formItemVariants} initial="hidden" animate="visible">
-          <Button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full gap-3 h-12 group"
-          >
+          <Button type="submit" disabled={isSubmitting} className="w-full gap-3 h-12 group">
             <AnimatedIcon animationType="bounce">
               <LogIn size={18} />
             </AnimatedIcon>
@@ -129,7 +123,7 @@ export default function LoginPage() {
         variants={formItemVariants}
         initial="hidden"
         animate="visible"
-        className="text-body-md text-on-surface-variant text-center mt-8"
+        className="text-body-md text-on-surface-variant text-center mt-6"
       >
         ¿No tienes cuenta?{' '}
         <Link

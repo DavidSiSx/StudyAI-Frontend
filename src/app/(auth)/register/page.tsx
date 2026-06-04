@@ -59,9 +59,7 @@ export default function RegisterPage() {
         className="lg:hidden mb-8"
       >
         <Link href="/" className="inline-block">
-          <span className="text-title-lg text-primary font-bold tracking-tight">
-            StudyAI
-          </span>
+          <span className="text-title-lg text-primary font-bold tracking-tight">StudyAI</span>
         </Link>
       </motion.div>
 
@@ -71,7 +69,7 @@ export default function RegisterPage() {
         variants={formItemVariants}
         initial="hidden"
         animate="visible"
-        className="mb-8"
+        className="mb-5"
       >
         <h1 className="text-headline-md-mobile md:text-headline-md text-on-surface mb-2">
           Crea tu cuenta
@@ -82,7 +80,7 @@ export default function RegisterPage() {
       </motion.div>
 
       {/* Form */}
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-5">
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-3.5">
         <motion.div custom={1} variants={formItemVariants} initial="hidden" animate="visible">
           <Input
             label="Nombre completo"
@@ -139,14 +137,8 @@ export default function RegisterPage() {
               htmlFor="acceptTerms"
               className="text-body-md text-on-surface-variant cursor-pointer leading-snug select-none"
             >
-              Acepto los{' '}
-              <span className="text-primary font-medium">
-                términos y condiciones
-              </span>{' '}
-              y la{' '}
-              <span className="text-primary font-medium">
-                política de privacidad
-              </span>
+              Acepto los <span className="text-primary font-medium">términos y condiciones</span> y
+              la <span className="text-primary font-medium">política de privacidad</span>
             </label>
           </div>
           {errors.acceptTerms && (
@@ -157,11 +149,7 @@ export default function RegisterPage() {
         </motion.div>
 
         <motion.div custom={6} variants={formItemVariants} initial="hidden" animate="visible">
-          <Button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full gap-3 h-12 group"
-          >
+          <Button type="submit" disabled={isSubmitting} className="w-full gap-3 h-12 group">
             <AnimatedIcon animationType="bounce">
               <UserPlus size={18} />
             </AnimatedIcon>
@@ -184,7 +172,7 @@ export default function RegisterPage() {
         variants={formItemVariants}
         initial="hidden"
         animate="visible"
-        className="text-body-md text-on-surface-variant text-center mt-8"
+        className="text-body-md text-on-surface-variant text-center mt-6"
       >
         ¿Ya tienes cuenta?{' '}
         <Link

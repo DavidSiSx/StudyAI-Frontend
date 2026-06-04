@@ -19,10 +19,8 @@ export default function AuthLayout({
       </div>
 
       {/* Right panel: form content */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center bg-background overflow-y-auto">
-        <div className="w-full max-w-md px-6 py-12 lg:px-10">
-          {children}
-        </div>
+      <div className="w-full lg:w-1/2 flex items-center justify-center bg-background overflow-y-auto [scrollbar-gutter:stable]">
+        <div className="w-full max-w-md px-6 py-8 lg:px-10 lg:py-10">{children}</div>
       </div>
     </div>
   )
