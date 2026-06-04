@@ -10,15 +10,13 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, label, helperText, error, endAdornment, id, type, ...props }, ref) => {
-    const inputId = id || React.useId()
+    const reactId = React.useId()
+    const inputId = id || reactId
 
     return (
       <div className="flex flex-col gap-1.5">
         {label && (
-          <label
-            htmlFor={inputId}
-            className="text-label-md text-on-surface font-medium"
-          >
+          <label htmlFor={inputId} className="text-label-md text-on-surface font-medium">
             {label}
           </label>
         )}
@@ -44,25 +42,16 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             {...props}
           />
           {endAdornment && (
-            <div className="absolute right-3 top-1/2 -translate-y-1/2">
-              {endAdornment}
-            </div>
+            <div className="absolute right-3 top-1/2 -translate-y-1/2">{endAdornment}</div>
           )}
         </div>
         {error && (
-          <p
-            id={`${inputId}-error`}
-            className="text-label-sm text-error"
-            role="alert"
-          >
+          <p id={`${inputId}-error`} className="text-label-sm text-error" role="alert">
             {error}
           </p>
         )}
         {!error && helperText && (
-          <p
-            id={`${inputId}-helper`}
-            className="text-label-sm text-on-surface-variant"
-          >
+          <p id={`${inputId}-helper`} className="text-label-sm text-on-surface-variant">
             {helperText}
           </p>
         )}
