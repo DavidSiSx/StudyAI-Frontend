@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter, Literata, Geist } from 'next/font/google'
 import './globals.css'
 import { cn } from '@/shared/lib/utils'
+import { Providers } from './providers'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' })
 
@@ -38,7 +39,9 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col font-body-md text-on-surface selection:bg-primary-container selection:text-on-primary-container">
-        {children}
+        <Providers>
+          {children}
+        </Providers>
       </body>
     </html>
   )
