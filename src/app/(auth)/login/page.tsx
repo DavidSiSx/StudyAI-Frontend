@@ -9,10 +9,13 @@ import { motion } from 'framer-motion'
 import { Input } from '@/shared/components/ui/input'
 import { Button } from '@/shared/components/ui/button'
 import { PasswordInput } from '@/features/auth/components/password-input'
-import { GoogleButton } from '@/features/auth/components/google-button'
+// import { GoogleButton } from '@/features/auth/components/google-button'
 import { DividerText } from '@/features/auth/components/divider-text'
 import { AnimatedIcon } from '@/shared/components/ui/animated-icon'
 import { loginSchema, type LoginFormData } from '@/features/auth/schemas/auth.schema'
+import { loginAction } from '@/actions/auth.actions'
+import { useAuthStore } from '@/store/useAuthStore'
+import { useRouter } from 'next/navigation'
 
 const formItemVariants = {
   hidden: { opacity: 0, y: 16 },
@@ -28,9 +31,13 @@ const formItemVariants = {
 }
 
 export default function LoginPage() {
+  const router = useRouter()
+  const setUser = useAuthStore((state) => state.setUser)
+
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
@@ -40,9 +47,15 @@ export default function LoginPage() {
     },
   })
 
-  function onSubmit(data: LoginFormData) {
-    // No backend connection yet — just validate and log
-    console.log('Login form validated:', data)
+  async function onSubmit(data: LoginFormData) {
+    const response = await loginAction(data)
+    
+    if (response.success && response.user) {
+      setUser(response.user)
+      router.push('/dashboard')
+    } else {
+      setError('root', { type: 'manual', message: response.message || 'Error al iniciar sesión' })
+    }
   }
 
   return (
@@ -77,7 +90,14 @@ export default function LoginPage() {
       </motion.div>
 
       {/* Form */}
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-3.5">
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-5">
+        {errors.root && (
+          <motion.div custom={0.5} variants={formItemVariants} initial="hidden" animate="visible">
+            <p className="text-error bg-error/10 p-3 rounded-md text-sm text-center">
+              {errors.root.message}
+            </p>
+          </motion.div>
+        )}
         <motion.div custom={1} variants={formItemVariants} initial="hidden" animate="visible">
           <Input
             label="Email"
@@ -108,13 +128,13 @@ export default function LoginPage() {
           </Button>
         </motion.div>
 
-        <motion.div custom={4} variants={formItemVariants} initial="hidden" animate="visible">
+        {/* <motion.div custom={4} variants={formItemVariants} initial="hidden" animate="visible">
           <DividerText />
         </motion.div>
 
         <motion.div custom={5} variants={formItemVariants} initial="hidden" animate="visible">
           <GoogleButton />
-        </motion.div>
+        </motion.div> */}
       </form>
 
       {/* Footer link */}
